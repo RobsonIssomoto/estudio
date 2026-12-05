@@ -3,16 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { site } from "@/config/site";
+import { navLinks, site } from "@/config/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { ThemeToggle } from "./theme-toggle";
-
-const links = [
-  { href: "/#servicos", label: "Serviços" },
-  { href: "/projetos", label: "Projetos" },
-  { href: "/sobre", label: "Sobre" },
-  { href: "/#duvidas", label: "Dúvidas" },
-];
+import { WhatsAppIcon } from "./whatsapp-icon";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -33,7 +27,7 @@ export function Header() {
           id="menu-principal"
           className={`${open ? "flex" : "hidden"} border-border bg-background absolute inset-x-0 top-16 flex-col gap-1 border-b px-6 pb-6 md:static md:flex md:flex-row md:gap-8 md:border-0 md:bg-transparent md:p-0`}
         >
-          {links.map((link) => (
+          {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
@@ -53,8 +47,9 @@ export function Header() {
             href={whatsappLink(site.whatsapp, site.whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-primary text-primary-foreground hover:bg-primary-hover hidden rounded-full px-5 py-2.5 text-base leading-none font-bold no-underline transition-colors sm:inline-flex"
+            className="bg-primary text-primary-foreground hover:bg-primary-hover hidden rounded-full px-5 py-2.5 text-base leading-none font-bold no-underline transition-colors sm:inline-flex sm:items-center sm:gap-2"
           >
+            <WhatsAppIcon className="size-4" />
             Fale conosco
           </a>
           <button

@@ -29,6 +29,8 @@
   --laranja-escuro: #ea650a;
   --sucesso: #10b981;
   --erro: #ef4444;
+  --whatsapp: #25d366;
+  --whatsapp-escuro: #1ebe5b;
 
   --background: var(--branco);
   --foreground: var(--azul-130);
@@ -86,6 +88,9 @@
   --color-duo-light: var(--duo-light);
   --color-hero-foreground: var(--branco);
   --color-hero-accent: var(--azul-claro);
+  /* Verde oficial do WhatsApp: só no ícone e no botão flutuante. */
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-escuro);
   --color-success: var(--sucesso);
   --color-destructive: var(--erro);
 

@@ -10,6 +10,7 @@ test("mostra o título principal e as seções", async ({ page }) => {
   );
   for (const name of [
     "O que dá para fazer pelo seu negócio",
+    "Instagram ou site?",
     "Como funciona",
     "Perguntas frequentes",
   ]) {
@@ -24,7 +25,10 @@ test("os botões de contato levam ao WhatsApp", async ({ page }) => {
 
 test("o menu leva até a página de projetos", async ({ page, isMobile }) => {
   if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
-  await page.getByRole("navigation").getByRole("link", { name: "Projetos" }).click();
+  await page
+    .getByRole("navigation", { name: "Principal" })
+    .getByRole("link", { name: "Projetos" })
+    .click();
   await expect(page).toHaveURL(/\/projetos$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projetos");
 });

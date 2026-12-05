@@ -49,8 +49,8 @@ export default function SobrePage() {
         </h1>
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           <p className="font-display text-2xl leading-snug font-bold md:text-3xl">
-            Uma empresa de desenvolvimento de sites, aplicações e sistemas que nasceu para colocar
-            pequenos negócios na internet.
+            Uma empresa de desenvolvimento de sites, aplicações e sistemas que nasceu para colocar o
+            seu negócio na internet.
           </p>
           <div className="text-muted-foreground space-y-4 text-xl">
             <p>
@@ -68,7 +68,7 @@ export default function SobrePage() {
         <h2 className="mt-20 text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold">O que fazemos</h2>
         <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {offer.map((item) => (
-            <li key={item.title} className="border-border bg-card rounded-3xl border p-7">
+            <li key={item.title} className="border-border border-t-2 pt-6">
               <h3 className="text-2xl">{item.title}</h3>
               <p className="text-muted-foreground mt-2">{item.description}</p>
             </li>

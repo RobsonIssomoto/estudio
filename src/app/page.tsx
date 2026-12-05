@@ -4,12 +4,9 @@ import { CtaBanner } from "@/components/cta-banner";
 import { Icon } from "@/components/icons";
 import { Marquee } from "@/components/marquee";
 import { Eyebrow, Section } from "@/components/section";
-import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { site } from "@/config/site";
-import { benefits, faq, highlights, services, steps } from "@/content/services";
-import { whatsappLink } from "@/lib/whatsapp";
+import { benefits, comparison, faq, highlights, services, steps } from "@/content/services";
 
-const whatsapp = whatsappLink(site.whatsapp, site.whatsappMessage);
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function Home() {
@@ -39,7 +36,7 @@ export default function Home() {
         <div className="mx-auto w-full max-w-6xl px-6 py-20">
           <p className="text-hero-accent mb-5 flex items-center gap-2 text-sm font-bold tracking-widest uppercase">
             <span aria-hidden className="bg-cta size-1.5 rounded-full" />
-            Sites para pequenos negócios
+            Sites para o seu negócio
           </p>
           <h1
             id="titulo"
@@ -51,10 +48,6 @@ export default function Home() {
             {site.description} Com preço de quem está começando junto com você.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink variant="cta" href={whatsapp} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon />
-              Conversar no WhatsApp
-            </ButtonLink>
             <ButtonLink variant="outline" href="/projetos">
               Ver projetos
             </ButtonLink>
@@ -70,17 +63,17 @@ export default function Home() {
         title="O que dá para fazer pelo seu negócio"
         intro="Do jeito mais simples ao mais completo. Você começa pelo que precisa hoje."
       >
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2">
+        {/* Lista com divisores (sem cards): ícone ao lado do texto, em duas colunas. */}
+        <ul className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
           {services.map((service) => (
-            <li
-              key={service.title}
-              className="border-border bg-card hover:border-primary rounded-3xl border p-7 transition-colors"
-            >
-              <span className="bg-secondary text-secondary-foreground grid size-12 place-items-center rounded-2xl">
+            <li key={service.title} className="border-border flex gap-5 border-t pt-7">
+              <span className="bg-secondary text-secondary-foreground grid size-12 shrink-0 place-items-center rounded-2xl">
                 <Icon name={service.icon} />
               </span>
-              <h3 className="mt-5 text-2xl">{service.title}</h3>
-              <p className="text-muted-foreground mt-2">{service.description}</p>
+              <div>
+                <h3 className="text-2xl">{service.title}</h3>
+                <p className="text-muted-foreground mt-2">{service.description}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -122,7 +115,52 @@ export default function Home() {
         </div>
       </section>
 
-      <Section id="como-funciona" eyebrow="Processo" title="Como funciona">
+      <Section
+        id="instagram-ou-site"
+        eyebrow="Comparativo"
+        title="Instagram ou site?"
+        intro="O Instagram é ótimo para mostrar o dia a dia. Mas tem coisas que só um site faz pelo seu negócio."
+      >
+        <table className="mt-12 w-full text-left">
+          <caption className="sr-only">O que o Instagram e um site oferecem</caption>
+          <thead>
+            <tr className="text-muted-foreground text-sm font-bold tracking-widest uppercase">
+              <th scope="col" className="pb-4 font-bold">
+                <span className="sr-only">Recurso</span>
+              </th>
+              <th scope="col" className="w-24 pb-4 text-center font-bold md:w-40">
+                Instagram
+              </th>
+              <th scope="col" className="text-primary w-24 pb-4 text-center font-bold md:w-40">
+                Site
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.map((row) => (
+              <tr key={row.item} className="border-border border-t">
+                <th scope="row" className="py-5 pr-4 text-lg font-normal md:text-xl">
+                  {row.item}
+                </th>
+                {[row.instagram, row.site].map((yes, i) => (
+                  <td key={i} className="py-5 text-center">
+                    <Icon
+                      name={yes ? "check" : "x"}
+                      className={`mx-auto size-6 ${yes ? "text-primary" : "text-muted-foreground/60"}`}
+                    />
+                    <span className="sr-only">{yes ? "Sim" : "Não"}</span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="border-border text-muted-foreground border-t pt-6 text-xl">
+          Um não substitui o outro: o site é a base, e o Instagram leva gente até ele.
+        </p>
+      </Section>
+
+      <Section id="como-funciona" eyebrow="Processo" title="Como funciona" tone="muted">
         {/* Foto com a mesma altura da coluna dos passos (sem sticky, que desalinhava na rolagem). */}
         <div className="mt-12 grid gap-8 md:grid-cols-[1fr_1.1fr] md:gap-12">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl md:aspect-auto">
@@ -134,9 +172,9 @@ export default function Home() {
               className="object-cover object-[65%_center]"
             />
           </div>
-          <ol className="space-y-5">
+          <ol className="flex flex-col justify-between gap-8">
             {steps.map((step, i) => (
-              <li key={step.title} className="border-border bg-card rounded-3xl border p-7">
+              <li key={step.title} className="border-border border-t pt-6">
                 <span className="font-display text-primary text-sm font-bold tracking-widest">
                   PASSO {pad(i + 1)}
                 </span>
@@ -148,12 +186,12 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="duvidas" eyebrow="Dúvidas" title="Perguntas frequentes" tone="muted">
+      <Section id="duvidas" eyebrow="Dúvidas" title="Perguntas frequentes">
         <div className="mt-12 space-y-3">
           {faq.map((item) => (
             <details
               key={item.question}
-              className="group border-border bg-background open:border-primary rounded-2xl border px-6 py-5"
+              className="group border-border bg-card open:border-primary rounded-2xl border px-6 py-5"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-bold md:text-xl">
                 {item.question}

@@ -25,6 +25,7 @@ O Tailwind traz uma paleta padrão (blue-50…950), mas não traz "primária/sec
 | `duo-dark` / `duo-light`             | Duotone da foto do topo (sombras / luzes)             | azul-130 / —        | `#09122D` / `#3D74E0` |
 | `hero-foreground` / `hero-accent`    | Texto e destaque sobre a foto (iguais nos dois temas) | branco / azul-claro | `#FFFFFF` / `#7CB8FF` |
 | `cta` / `cta-foreground`             | Botões de contato (WhatsApp)                          | laranja / azul-130  | `#F97316` / `#09122D` |
+| `whatsapp`                           | Botão flutuante do WhatsApp (cor oficial)             | —                   | `#25D366`             |
 | `border`                             | Bordas                                                | cinza-10            | `#E0E0E0`             |
 | `ring`                               | Contorno de foco                                      | laranja             | `#F97316`             |
 | `success` / `destructive`            | Mensagens de sucesso / erro                           | sucesso / erro      | `#10B981` / `#EF4444` |
@@ -52,10 +53,11 @@ Evitar: rótulos em caixa alta, palavra destacada no meio do título, "→" nos 
 
 ## Layout
 
-- Faixas em largura total: azul-100 (topo) → branco (Serviços) → azul-10 (Como funciona) → branco (Projetos/Sobre) → azul-130 (Contato).
+- Faixas em largura total, alternando fundo: topo em duotone → faixa rolante → Serviços (fundo) → Por que ter um site (muted) → Instagram ou site? (fundo) → Como funciona (muted) → Dúvidas (fundo) → bloco de contato (primary) → rodapé.
 - Container de 1200px, conteúdo **alinhado à esquerda**. Faixas com padding vertical de 96px (desktop) e 64px (celular).
 - Raios conforme a hierarquia: botões em pílula, cards 16px, imagens 12px. Sem sombras decorativas.
-- Serviços em **lista com divisores** (não em cards). Numeração **só** em "Como funciona", porque é uma sequência. Cards só em Projetos (têm imagem).
+- Serviços, passos e listas do Sobre em **lista com divisores** (`border-t`), não em cards: o layout fica simétrico e leve. Comparativo Instagram × site em tabela com divisores. Cards só em Projetos e nas perguntas frequentes.
+- Rodapé com os dados da empresa (marca, navegação, contato, cidade; endereço e CNPJ opcionais em `src/config/site.ts`).
 
 ## Movimento
 

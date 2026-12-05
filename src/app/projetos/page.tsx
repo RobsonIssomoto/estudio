@@ -6,7 +6,7 @@ import { projects } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "Projetos",
-  description: "Sites e páginas feitos pelo estúdio para pequenos negócios.",
+  description: "Sites e páginas feitos pelo estúdio para negócios como o seu.",
 };
 
 export default function ProjetosPage() {

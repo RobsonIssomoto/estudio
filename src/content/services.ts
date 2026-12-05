@@ -90,3 +90,12 @@ export const faq = [
     answer: "Sim. Mudanças pequenas são rápidas: é só mandar uma mensagem.",
   },
 ];
+
+/** Comparativo "Instagram ou site?": o que cada um entrega. */
+export const comparison = [
+  { item: "Aparece quando procuram no Google", instagram: false, site: true },
+  { item: "Endereço próprio, como seunegocio.com.br", instagram: false, site: true },
+  { item: "Não depende do algoritmo para ser visto", instagram: false, site: true },
+  { item: "Serviços, horários e mapa organizados num lugar só", instagram: false, site: true },
+  { item: "Mostra fotos e o dia a dia do negócio", instagram: true, site: true },
+];

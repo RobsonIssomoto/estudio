@@ -25,7 +25,7 @@ export const projects: Project[] = [
     slug: "proximo",
     title: "Próximo projeto",
     niche: "Nicho a definir",
-    summary: "Uma página-demo para um pequeno negócio, em construção.",
+    summary: "Uma página-demo para um negócio local, em construção.",
     stack: [],
     date: "2027-01",
   },

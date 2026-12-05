@@ -29,6 +29,8 @@ Docs de produto em `docs/` (visão, requisitos, casos de uso, design system). `d
 ## Armadilhas
 
 - npm bug #4828: `npm install <pkg>`/`npm uninstall` às vezes apaga o binário nativo do rolldown (Vitest falha com "Cannot find native binding") e tira as entradas `@rolldown/binding-*` do `package-lock.json`, o que quebra o `npm ci` no CI. Correção: apagar `node_modules` e `package-lock.json` e rodar `npm install`; conferir que o lock tem `@rolldown/binding-linux-x64-gnu`.
+- Vitest no Git Bash (Windows) falha de forma intermitente com "failed to find the current suite" / "no tests": o caminho vira `d:` minúsculo e o Vitest carrega o projeto duas vezes. Rodar pelo PowerShell (`D:\`). No CI (Linux) não acontece.
+- `.claude/` fica no `.prettierignore`: o Claude Code reescreve `settings.json` fora do padrão e isso quebrava o `format:check` do CI.
 
 ## Git
 

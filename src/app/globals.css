@@ -41,6 +41,8 @@
   --muted: var(--azul-10);
   --muted-foreground: var(--cinza-100);
   --border: var(--cinza-10);
+  --duo-dark: var(--azul-130);
+  --duo-light: #3d74e0;
 
   color-scheme: light;
 }
@@ -57,6 +59,8 @@
   --muted: var(--noite-50);
   --muted-foreground: var(--cinza-noite);
   --border: var(--noite-70);
+  --duo-dark: var(--noite);
+  --duo-light: var(--azul-100);
 
   color-scheme: dark;
 }
@@ -77,9 +81,11 @@
   --color-cta-hover: var(--laranja-escuro);
   --color-cta-foreground: var(--azul-130);
   --color-ring: var(--laranja);
-  /* Moldura do iPhone: cor do aparelho, igual nos dois temas. */
-  --color-device: #121214;
-  --color-device-edge: #3b3b40;
+  /* Topo em duotone: sombras e luzes da foto viram duas cores; texto sempre claro. */
+  --color-duo-dark: var(--duo-dark);
+  --color-duo-light: var(--duo-light);
+  --color-hero-foreground: var(--branco);
+  --color-hero-accent: var(--azul-claro);
   --color-success: var(--sucesso);
   --color-destructive: var(--erro);
 

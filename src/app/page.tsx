@@ -3,12 +3,10 @@ import { ButtonLink } from "@/components/button-link";
 import { CtaBanner } from "@/components/cta-banner";
 import { Icon } from "@/components/icons";
 import { Marquee } from "@/components/marquee";
-import { PhoneSlider } from "@/components/phone-slider";
 import { Eyebrow, Section } from "@/components/section";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { site } from "@/config/site";
 import { benefits, faq, highlights, services, steps } from "@/content/services";
-import { showcases } from "@/content/showcase";
 import { whatsappLink } from "@/lib/whatsapp";
 
 const whatsapp = whatsappLink(site.whatsapp, site.whatsappMessage);
@@ -17,35 +15,50 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export default function Home() {
   return (
     <main>
-      {/* Topo: texto + um iPhone com exemplos passando. */}
-      <section aria-labelledby="titulo" className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="bg-primary/20 pointer-events-none absolute -top-40 right-[-10%] size-[36rem] rounded-full blur-3xl"
-        />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 pt-16 pb-20 md:grid-cols-[1.2fr_1fr] md:pt-24">
-          <div>
-            <Eyebrow>Sites para pequenos negócios</Eyebrow>
-            <h1
-              id="titulo"
-              className="text-[clamp(2.75rem,6.5vw,5rem)] leading-[1] font-extrabold tracking-tight"
-            >
-              Seu negócio merece uma <span className="text-primary">vitrine</span> na internet.
-            </h1>
-            <p className="text-muted-foreground mt-6 max-w-[46ch] text-xl">
-              {site.description} Com preço de quem está começando junto com você.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink variant="cta" href={whatsapp} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon />
-                Conversar no WhatsApp
-              </ButtonLink>
-              <ButtonLink variant="secondary" href="/projetos">
-                Ver projetos
-              </ButtonLink>
-            </div>
+      {/* Topo: foto em duotone (sombras azul-noite, luzes azul da marca) com o texto por cima. */}
+      <section
+        aria-labelledby="titulo"
+        className="bg-duo-dark text-hero-foreground relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden md:min-h-[44rem]"
+      >
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <Image
+            src="/images/hero-balcao.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[70%_center] contrast-125 grayscale"
+          />
+          {/* Multiplicar tinge as luzes de azul; clarear levanta o preto para azul-noite. */}
+          <div className="bg-duo-light absolute inset-0 mix-blend-multiply" />
+          <div className="bg-duo-dark absolute inset-0 mix-blend-lighten" />
+          {/* Degradê para o texto ler bem: de baixo no celular, da esquerda no desktop. */}
+          <div className="from-duo-dark via-duo-dark/70 md:via-duo-dark/60 absolute inset-0 bg-gradient-to-t to-transparent md:bg-gradient-to-r" />
+        </div>
+
+        <div className="mx-auto w-full max-w-6xl px-6 py-20">
+          <p className="text-hero-accent mb-5 flex items-center gap-2 text-sm font-bold tracking-widest uppercase">
+            <span aria-hidden className="bg-cta size-1.5 rounded-full" />
+            Sites para pequenos negócios
+          </p>
+          <h1
+            id="titulo"
+            className="max-w-[13ch] text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.98] font-extrabold tracking-tight"
+          >
+            Seu negócio merece uma <span className="text-hero-accent">vitrine</span> na internet.
+          </h1>
+          <p className="mt-6 max-w-[44ch] text-xl opacity-85">
+            {site.description} Com preço de quem está começando junto com você.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <ButtonLink variant="cta" href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon />
+              Conversar no WhatsApp
+            </ButtonLink>
+            <ButtonLink variant="outline" href="/projetos">
+              Ver projetos
+            </ButtonLink>
           </div>
-          <PhoneSlider showcases={showcases} />
         </div>
       </section>
 
@@ -110,14 +123,15 @@ export default function Home() {
       </section>
 
       <Section id="como-funciona" eyebrow="Processo" title="Como funciona">
-        <div className="mt-12 grid items-start gap-12 md:grid-cols-[1fr_1.1fr]">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl md:sticky md:top-24 md:aspect-[4/5]">
+        {/* Foto com a mesma altura da coluna dos passos (sem sticky, que desalinhava na rolagem). */}
+        <div className="mt-12 grid gap-8 md:grid-cols-[1fr_1.1fr] md:gap-12">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl md:aspect-auto">
             <Image
-              src="/images/dono-no-balcao.webp"
-              alt="Dono de café atrás do balcão, com o cardápio na parede"
+              src="/images/padaria-vitrine.webp"
+              alt="Vitrine de padaria com croissants e pães doces"
               fill
               sizes="(min-width: 768px) 45vw, 100vw"
-              className="object-cover object-[60%_center]"
+              className="object-cover object-[65%_center]"
             />
           </div>
           <ol className="space-y-5">
@@ -130,16 +144,6 @@ export default function Home() {
                 <p className="text-muted-foreground mt-2">{step.description}</p>
               </li>
             ))}
-            <li className="pt-2">
-              <ButtonLink
-                variant="primary"
-                href={whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Começar pelo passo 1
-              </ButtonLink>
-            </li>
           </ol>
         </div>
       </Section>

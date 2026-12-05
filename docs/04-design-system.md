@@ -22,7 +22,8 @@ O Tailwind traz uma paleta padrão (blue-50…950), mas não traz "primária/sec
 | `secondary` / `secondary-foreground` | Botão secundário, fundo de imagens                    | azul-20 / azul-100  | `#DDE6F4` / `#1E3A8A` |
 | `muted` / `muted-foreground`         | Faixa clara / texto secundário                        | azul-10 / cinza-100 | `#EEF2F9` / `#5C5C5C` |
 | `card`                               | Fundo de cards                                        | gelo                | `#F5F8FD`             |
-| `device` / `device-edge`             | Moldura do iPhone (igual nos dois temas)              | —                   | `#121214` / `#3B3B40` |
+| `duo-dark` / `duo-light`             | Duotone da foto do topo (sombras / luzes)             | azul-130 / —        | `#09122D` / `#3D74E0` |
+| `hero-foreground` / `hero-accent`    | Texto e destaque sobre a foto (iguais nos dois temas) | branco / azul-claro | `#FFFFFF` / `#7CB8FF` |
 | `cta` / `cta-foreground`             | Botões de contato (WhatsApp)                          | laranja / azul-130  | `#F97316` / `#09122D` |
 | `border`                             | Bordas                                                | cinza-10            | `#E0E0E0`             |
 | `ring`                               | Contorno de foco                                      | laranja             | `#F97316`             |

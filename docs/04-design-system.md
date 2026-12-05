@@ -21,12 +21,16 @@ O Tailwind traz uma paleta padrão (blue-50…950), mas não traz "primária/sec
 | `primary` / `primary-foreground`     | Marca, faixa do topo, botões, links / texto sobre ela | azul-100 / branco   | `#1E3A8A` / `#FFFFFF` |
 | `secondary` / `secondary-foreground` | Botão secundário, fundo de imagens                    | azul-20 / azul-100  | `#DDE6F4` / `#1E3A8A` |
 | `muted` / `muted-foreground`         | Faixa clara / texto secundário                        | azul-10 / cinza-100 | `#EEF2F9` / `#5C5C5C` |
+| `card`                               | Fundo de cards                                        | gelo                | `#F5F8FD`             |
+| `device` / `device-edge`             | Moldura do iPhone (igual nos dois temas)              | —                   | `#121214` / `#3B3B40` |
 | `cta` / `cta-foreground`             | Botões de contato (WhatsApp)                          | laranja / azul-130  | `#F97316` / `#09122D` |
 | `border`                             | Bordas                                                | cinza-10            | `#E0E0E0`             |
 | `ring`                               | Contorno de foco                                      | laranja             | `#F97316`             |
 | `success` / `destructive`            | Mensagens de sucesso / erro                           | sucesso / erro      | `#10B981` / `#EF4444` |
 
 `cta` e `success` não existem no shadcn; são extensões comuns.
+
+**Tema escuro** (classe `.dark` no `<html>`, botão no header; padrão segue o sistema): fundo `#070C1A`, cards `#0E1628`, texto `#EEF2F9`, texto secundário `#9FB0CC`, bordas `#22304F` e **`primary` azul-claro `#7CB8FF`** (texto sobre ele: `#070C1A`). `cta` não muda. Valores em `src/app/globals.css`.
 
 Regras:
 

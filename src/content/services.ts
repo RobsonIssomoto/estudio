@@ -3,22 +3,28 @@ export type Service = {
   description: string;
 };
 
-export const services: Service[] = [
+export type ServiceIcon = "store" | "menu" | "calendar" | "gear";
+
+export const services: (Service & { icon: ServiceIcon })[] = [
   {
+    icon: "store",
     title: "Página do seu negócio",
     description:
       "Quem você é, o que oferece, fotos, horários e mapa. Para ser encontrado no Google.",
   },
   {
+    icon: "menu",
     title: "Cardápio ou catálogo digital",
     description: "Seus produtos e preços num link fácil de mandar pelo WhatsApp e pelo Instagram.",
   },
   {
+    icon: "calendar",
     title: "Agendamento simples",
     description:
       "Seu cliente escolhe o horário e você recebe a confirmação, sem troca de mensagens.",
   },
   {
+    icon: "gear",
     title: "Sistema sob medida",
     description: "Cadastro de clientes, controle de pedidos ou o que o seu dia a dia pedir.",
   },
@@ -36,5 +42,51 @@ export const steps: Service[] = [
   {
     title: "Seu site no ar",
     description: "Publico com endereço próprio e te ensino a usar.",
+  },
+];
+
+/** Faixa que rola abaixo do topo: o que todo site do estúdio tem. */
+export const benefits = [
+  "Pronto para celular",
+  "Botão direto para o WhatsApp",
+  "Aparece no Google",
+  "Endereço próprio",
+  "Mapa e horário de funcionamento",
+  "Fotos dos seus produtos",
+  "Mudanças rápidas",
+];
+
+/** Destaques em números grandes. */
+export const highlights = [
+  { value: "1 link", label: "para mandar no WhatsApp, no Instagram e no Google" },
+  { value: "100%", label: "pensado para a tela do celular" },
+  { value: "3 passos", label: "da primeira conversa até o site no ar" },
+];
+
+// TODO: revisar as respostas com as condições reais do estúdio (prazos e preços).
+export const faq = [
+  {
+    question: "Serve para o meu tipo de negócio?",
+    answer:
+      "Se você atende clientes, serve. Padaria, salão, oficina, loja, consultório, prestador de serviço: o site é montado em volta do que o seu negócio faz.",
+  },
+  {
+    question: "Preciso entender de tecnologia?",
+    answer:
+      "Não. Você me conta como funciona o seu negócio e eu cuido do resto: domínio, hospedagem e publicação.",
+  },
+  {
+    question: "Quanto tempo leva para ficar pronto?",
+    answer:
+      "Depende do que o seu negócio precisa. Uma página simples costuma ficar pronta em poucos dias depois que você aprova o modelo.",
+  },
+  {
+    question: "Não tenho logo nem fotos boas. E agora?",
+    answer:
+      "Dá para começar com o que você tem. Ajudo a escolher cores, organizar as fotos do celular e montar uma cara bonita para o negócio.",
+  },
+  {
+    question: "Consigo mudar preços e horários depois?",
+    answer: "Sim. Mudanças pequenas são rápidas: é só me mandar uma mensagem.",
   },
 ];

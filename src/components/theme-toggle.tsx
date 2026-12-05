@@ -27,7 +27,7 @@ export function ThemeToggle() {
       </button>
       <span
         aria-hidden="true"
-        className="bg-foreground text-background pointer-events-none absolute top-full right-0 mt-2 rounded-lg px-3 py-1.5 text-sm font-bold whitespace-nowrap opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
+        className="bg-foreground text-background pointer-events-none absolute top-full right-0 mt-2 rounded-lg px-3 py-1.5 text-sm font-bold whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100 group-has-focus-visible:opacity-100"
       >
         <span className="dark:hidden">Ativar tema escuro</span>
         <span className="hidden dark:inline">Ativar tema claro</span>

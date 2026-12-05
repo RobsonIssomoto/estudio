@@ -126,14 +126,17 @@ export default function Home() {
           <table className="mt-12 w-full text-left">
             <caption className="sr-only">O que o Instagram e um site oferecem</caption>
             <thead>
-              <tr className="text-muted-foreground text-sm font-bold tracking-widest uppercase">
+              <tr className="text-muted-foreground text-xs font-bold tracking-wider uppercase sm:text-sm sm:tracking-widest">
                 <th scope="col" className="pb-4 font-bold">
                   <span className="sr-only">Recurso</span>
                 </th>
-                <th scope="col" className="w-24 pb-4 text-center font-bold md:w-40">
+                <th scope="col" className="w-24 px-2 pb-4 text-center font-bold md:w-40">
                   Instagram
                 </th>
-                <th scope="col" className="text-primary w-24 pb-4 text-center font-bold md:w-40">
+                <th
+                  scope="col"
+                  className="text-primary w-24 px-2 pb-4 text-center font-bold md:w-40"
+                >
                   Site
                 </th>
               </tr>
@@ -141,11 +144,11 @@ export default function Home() {
             <tbody>
               {comparison.map((row) => (
                 <tr key={row.item} className="border-border border-t">
-                  <th scope="row" className="py-5 pr-4 text-lg font-normal md:text-xl">
+                  <th scope="row" className="py-5 pr-2 text-lg font-normal md:text-xl">
                     {row.item}
                   </th>
                   {[row.instagram, row.site].map((yes, i) => (
-                    <td key={i} className="py-5 text-center">
+                    <td key={i} className="px-2 py-5 text-center">
                       <Icon
                         name={yes ? "check" : "x"}
                         className={`mx-auto size-6 ${yes ? "text-primary" : "text-muted-foreground/60"}`}

@@ -21,7 +21,7 @@ export default function Home() {
         >
           <div aria-hidden className="absolute inset-0 -z-10">
             <Image
-              src="/images/hero-balcao.webp"
+              src="/images/hero-notebook-celular.webp"
               alt=""
               fill
               priority
@@ -170,11 +170,11 @@ export default function Home() {
           <div className="mt-12 grid gap-8 md:grid-cols-[1fr_1.1fr] md:gap-12">
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl md:aspect-auto">
               <Image
-                src="/images/padaria-vitrine.webp"
-                alt="Vitrine de padaria com croissants e pães doces"
+                src="/images/processo-esboco.webp"
+                alt="Mão desenhando o esboço das telas de um site no papel"
                 fill
                 sizes="(min-width: 768px) 45vw, 100vw"
-                className="object-cover object-[65%_center]"
+                className="object-cover object-center"
               />
             </div>
             <ol className="flex flex-col justify-between gap-8">

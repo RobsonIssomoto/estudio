@@ -22,7 +22,7 @@ export function CtaBanner() {
         <p className="relative mt-8 text-lg">
           Prefere e-mail?{" "}
           <a href={`mailto:${site.email}`} className="font-bold underline">
-            {site.email}
+            Mande uma mensagem
           </a>
         </p>
       </div>

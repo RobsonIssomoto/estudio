@@ -61,7 +61,12 @@ Evitar: rótulos em caixa alta, palavra destacada no meio do título, "→" nos 
 
 ## Movimento
 
-Uma única animação: o toldo "desce" ao carregar. Desligada com `prefers-reduced-motion`.
+Duas animações discretas, ambas desligadas com `prefers-reduced-motion`:
+
+- **Faixa rolante** abaixo do topo (45s, linear).
+- **Troca de página**: a página antiga some subindo e a nova entra de baixo (View Transitions do React, componente `PageTransition` em cada `page.tsx`). Header e botão flutuante do WhatsApp ficam parados. Links de âncora da home (Serviços, Dúvidas) só rolam suave.
+
+O header não tem botão de contato: o WhatsApp fica no botão flutuante (verde oficial). O botão de tema mostra uma etiqueta com a ação ao passar o mouse ou focar.
 
 ## Componentes
 

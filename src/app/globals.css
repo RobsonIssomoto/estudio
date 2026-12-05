@@ -124,6 +124,40 @@
   }
 }
 
+/* Troca de página (PageTransition): a antiga some subindo, a nova entra de baixo. */
+::view-transition-old(.pagina) {
+  animation: 160ms ease-in both pagina-sai;
+}
+::view-transition-new(.pagina) {
+  animation: 260ms ease-out 100ms both pagina-entra;
+}
+/* Header e botão do WhatsApp ficam parados durante a troca. */
+::view-transition-group(site-header),
+::view-transition-group(whatsapp-float) {
+  animation: none;
+  z-index: 100;
+}
+
+@keyframes pagina-sai {
+  to {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+@keyframes pagina-entra {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.pagina),
+  ::view-transition-new(.pagina) {
+    animation: none;
+  }
+}
+
 /* Letreiro rolando: o conteúdo vem duplicado, então -50% fecha o ciclo sem emenda. */
 @utility marquee {
   animation: marquee 45s linear infinite;

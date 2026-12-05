@@ -4,16 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { navLinks, site } from "@/config/site";
-import { whatsappLink } from "@/lib/whatsapp";
 import { ThemeToggle } from "./theme-toggle";
-import { WhatsAppIcon } from "./whatsapp-icon";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
   return (
-    <header className="border-border bg-background/80 sticky top-0 z-30 border-b backdrop-blur-md">
+    <header
+      style={{ viewTransitionName: "site-header" }}
+      className="border-border bg-background/80 sticky top-0 z-30 border-b backdrop-blur-md"
+    >
       <nav
         aria-label="Principal"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6"
@@ -43,15 +44,6 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <a
-            href={whatsappLink(site.whatsapp, site.whatsappMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-primary text-primary-foreground hover:bg-primary-hover hidden rounded-full px-5 py-2.5 text-base leading-none font-bold no-underline transition-colors sm:inline-flex sm:items-center sm:gap-2"
-          >
-            <WhatsAppIcon className="size-4" />
-            Fale conosco
-          </a>
           <button
             type="button"
             className="border-border rounded-full border px-4 py-2 text-base font-bold md:hidden"

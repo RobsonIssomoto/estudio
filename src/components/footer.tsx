@@ -33,23 +33,26 @@ export function Footer() {
 
         <div>
           <h2 className="text-foreground text-base font-bold">Contato</h2>
+          {/* Links curtos: número e e-mail completos ficam no title (e no próprio link). */}
           <ul className="mt-3 space-y-2">
             <li>
               <a
                 href={whatsappLink(site.whatsapp, site.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
+                title={`WhatsApp ${site.whatsapp}`}
                 className="hover:text-foreground no-underline"
               >
-                WhatsApp {site.whatsapp.replace(")", ") ")}
+                WhatsApp
               </a>
             </li>
             <li>
               <a
                 href={`mailto:${site.email}`}
-                className="hover:text-foreground break-all no-underline"
+                title={site.email}
+                className="hover:text-foreground no-underline"
               >
-                {site.email}
+                E-mail
               </a>
             </li>
           </ul>

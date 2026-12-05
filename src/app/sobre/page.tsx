@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/page-transition";
 import type { Metadata } from "next";
 import { CtaBanner } from "@/components/cta-banner";
 import { Eyebrow } from "@/components/section";
@@ -41,53 +42,55 @@ const values = [
 
 export default function SobrePage() {
   return (
-    <main>
-      <section className="mx-auto max-w-6xl px-6 pt-16 pb-20 md:pt-24">
-        <Eyebrow>Sobre</Eyebrow>
-        <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] leading-[1] font-extrabold">
-          Somos o {site.name}.
-        </h1>
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
-          <p className="font-display text-2xl leading-snug font-bold md:text-3xl">
-            Uma empresa de desenvolvimento de sites, aplicações e sistemas que nasceu para colocar o
-            seu negócio na internet.
-          </p>
-          <div className="text-muted-foreground space-y-4 text-xl">
-            <p>
-              Estamos em {site.city}, mas atendemos de forma remota negócios de qualquer lugar do
-              Brasil. Tudo acontece pelo WhatsApp e por videochamada, sem você sair do seu
-              estabelecimento.
+    <PageTransition>
+      <main>
+        <section className="mx-auto max-w-6xl px-6 pt-16 pb-20 md:pt-24">
+          <Eyebrow>Sobre</Eyebrow>
+          <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] leading-[1] font-extrabold">
+            Somos o {site.name}.
+          </h1>
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
+            <p className="font-display text-2xl leading-snug font-bold md:text-3xl">
+              Uma empresa de desenvolvimento de sites, aplicações e sistemas que nasceu para colocar
+              o seu negócio na internet.
             </p>
-            <p>
-              Cada projeto é feito sob medida: entendemos como o seu negócio funciona e entregamos
-              só o que faz diferença para ele.
-            </p>
+            <div className="text-muted-foreground space-y-4 text-xl">
+              <p>
+                Estamos em {site.city}, mas atendemos de forma remota negócios de qualquer lugar do
+                Brasil. Tudo acontece pelo WhatsApp e por videochamada, sem você sair do seu
+                estabelecimento.
+              </p>
+              <p>
+                Cada projeto é feito sob medida: entendemos como o seu negócio funciona e entregamos
+                só o que faz diferença para ele.
+              </p>
+            </div>
           </div>
-        </div>
 
-        <h2 className="mt-20 text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold">O que fazemos</h2>
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
-          {offer.map((item) => (
-            <li key={item.title} className="border-border border-t-2 pt-6">
-              <h3 className="text-2xl">{item.title}</h3>
-              <p className="text-muted-foreground mt-2">{item.description}</p>
-            </li>
-          ))}
-        </ul>
+          <h2 className="mt-20 text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold">O que fazemos</h2>
+          <ul className="mt-8 grid gap-5 md:grid-cols-3">
+            {offer.map((item) => (
+              <li key={item.title} className="border-border border-t-2 pt-6">
+                <h3 className="text-2xl">{item.title}</h3>
+                <p className="text-muted-foreground mt-2">{item.description}</p>
+              </li>
+            ))}
+          </ul>
 
-        <h2 className="mt-20 text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold">
-          Como trabalhamos
-        </h2>
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
-          {values.map((item) => (
-            <li key={item.title} className="border-border border-t-2 pt-6">
-              <h3 className="text-2xl">{item.title}</h3>
-              <p className="text-muted-foreground mt-2">{item.description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <CtaBanner />
-    </main>
+          <h2 className="mt-20 text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold">
+            Como trabalhamos
+          </h2>
+          <ul className="mt-8 grid gap-5 md:grid-cols-3">
+            {values.map((item) => (
+              <li key={item.title} className="border-border border-t-2 pt-6">
+                <h3 className="text-2xl">{item.title}</h3>
+                <p className="text-muted-foreground mt-2">{item.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <CtaBanner />
+      </main>
+    </PageTransition>
   );
 }

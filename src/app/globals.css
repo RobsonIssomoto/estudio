@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
+/*
+ * Camada 1: primitivos (escala do Figma). Só os tons usados.
+ * Camada 2: semânticos (convenção shadcn/ui). Os componentes usam só estes.
+ * Tabela completa em docs/04-design-system.md.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --azul-10: #eef2f9;
+  --azul-20: #dde6f4;
+  --azul-100: #1e3a8a;
+  --azul-110: #172d6b;
+  --azul-130: #09122d;
+  --cinza-10: #e0e0e0;
+  --cinza-100: #5c5c5c;
+  --branco: #ffffff;
+  --laranja: #f97316;
+  --laranja-escuro: #ea650a;
+  --sucesso: #10b981;
+  --erro: #ef4444;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--branco);
+  --color-foreground: var(--azul-130);
+  --color-primary: var(--azul-100);
+  --color-primary-hover: var(--azul-110);
+  --color-primary-foreground: var(--branco);
+  --color-secondary: var(--azul-20);
+  --color-secondary-foreground: var(--azul-100);
+  --color-muted: var(--azul-10);
+  --color-muted-foreground: var(--cinza-100);
+  --color-cta: var(--laranja);
+  --color-cta-hover: var(--laranja-escuro);
+  --color-cta-foreground: var(--azul-130);
+  --color-border: var(--cinza-10);
+  --color-ring: var(--laranja);
+  --color-success: var(--sucesso);
+  --color-destructive: var(--erro);
+
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-lg leading-relaxed antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display leading-tight font-bold tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-ring outline-3 outline-offset-3;
+  }
+  section[id] {
+    scroll-margin-top: 1rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* O toldo: borda recortada no fim da faixa do topo. Único elemento de destaque. */
+@utility awning {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: 24px;
+    background: radial-gradient(circle at 24px 0, var(--azul-100) 24px, transparent 24.5px) repeat-x;
+    background-size: 48px 24px;
+    transform-origin: top;
+    animation: awning-drop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes awning-drop {
+  from {
+    transform: scaleY(0);
+  }
 }

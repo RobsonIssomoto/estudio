@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system — Estúdio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Os mesmos nomes que vão para o @theme do Tailwind */
+    /* Camada 1: primitivos (do Figma) */
+    --azul-10: #EEF2F9; --azul-20: #DDE6F4; --azul-100: #1E3A8A; --azul-110: #172D6B; --azul-130: #09122D;
+    --cinza-10: #E0E0E0; --cinza-100: #5C5C5C; --branco: #FFFFFF;
+    --laranja: #F97316; --sucesso: #10B981; --erro: #EF4444;
+
+    /* Camada 2: semânticos (convenção shadcn/ui, vão para o @theme do Tailwind) */
+    --background: var(--branco);           --foreground: var(--azul-130);
+    --primary: var(--azul-100);            --primary-foreground: var(--branco);
+    --secondary: var(--azul-20);           --secondary-foreground: var(--azul-100);
+    --muted: var(--azul-10);               --muted-foreground: var(--cinza-100);
+    --cta: var(--laranja);                 --cta-foreground: var(--azul-130);
+    --border: var(--cinza-10);
+    --ring: var(--laranja);
+    --success: var(--sucesso);
+    --destructive: var(--erro);
+
+    --font-title: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-text: "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 400 1.125rem/1.6 var(--font-text); color: var(--foreground); background: var(--background); }
+  h1, h2, h3 { font-family: var(--font-title); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 .5em; }
+  h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  p { margin: 0 0 1em; max-width: 65ch; }
+  a { color: var(--primary); }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .band { padding: 64px 0; }
+  @media (min-width: 768px) { .band { padding: 96px 0; } }
+  .band-light { background: var(--muted); }
+  .band-dark { background: var(--foreground); color: var(--background); }
+  .band-dark p { color: var(--secondary); }
+
+  .btn { display:inline-flex; align-items:center; gap:.5em; padding:.85em 1.5em; border-radius:999px;
+         font:700 1rem/1 var(--font-text); text-decoration:none; border:2px solid transparent; }
+  .btn-action { background: var(--cta); color: var(--foreground); }
+  .btn-action:hover { background: #EA650A; }
+  .btn-primary { background: var(--primary); color: var(--background); }
+  .btn-primary:hover { background: var(--azul-110); }
+  .btn-outline { border-color: currentColor; color: inherit; }
+  .btn svg { width:1.2em; height:1.2em; }
+
+  /* O toldo: único elemento de destaque */
+  .awning { position:relative; background: var(--primary); color: var(--background); padding-bottom: 72px; }
+  .awning::after { content:""; position:absolute; left:0; right:0; top:100%; height:24px;
+    background: radial-gradient(circle at 24px 0, var(--primary) 24px, transparent 24.5px) repeat-x;
+    background-size: 48px 24px; transform-origin: top; animation: drop .7s cubic-bezier(.2,.8,.2,1) .2s both; }
+  @keyframes drop { from { transform: scaleY(0); } }
+  @media (prefers-reduced-motion: reduce) { .awning::after { animation: none; } }
+  .nav { display:flex; justify-content:space-between; align-items:center; padding: 20px 0 56px; }
+  .logo { font:800 1.5rem/1 var(--font-title); font-stretch:85%; color: var(--background); text-decoration:none; }
+  .nav ul { display:none; gap:28px; list-style:none; margin:0; padding:0; }
+  .nav ul a { color: var(--muted); text-decoration:none; }
+  @media (min-width: 768px) { .nav ul { display:flex; } }
+  .awning h1 { font-size: clamp(2.75rem, 7vw, 4.75rem); font-weight:800; font-stretch:88%; max-width:14ch; }
+  .awning p { font-size:1.25rem; color: var(--secondary); max-width:44ch; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+
+  .services { display:grid; gap:0 48px; list-style:none; padding:0; margin:40px 0 0; }
+  @media (min-width: 768px) { .services { grid-template-columns: 1fr 1fr; } }
+  .services li { border-top: 2px solid var(--primary); padding: 20px 0 28px; }
+  .services h3 { font-size:1.5rem; margin:0 0 .3em; }
+  .services p { color: var(--muted-foreground); margin:0; }
+
+  .steps { display:grid; gap:32px; list-style:none; padding:0; margin:40px 0 0; counter-reset: step; }
+  @media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .steps li { counter-increment: step; }
+  .steps li::before { content: counter(step); display:block; font:800 4rem/1 var(--font-title); color: var(--primary); margin-bottom:12px; }
+  .steps h3 { font-size:1.375rem; }
+
+  .projects { display:grid; gap:24px; margin-top:40px; }
+  @media (min-width: 768px) { .projects { grid-template-columns: repeat(2, 1fr); } }
+  .card { border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+  .card .img { aspect-ratio:16/10; background: var(--secondary); display:grid; place-items:center; color: var(--primary); font-family: var(--font-title); font-size:1.25rem; }
+  .card .body { padding: 20px 24px 24px; }
+  .card h3 { font-size:1.375rem; margin-bottom:.25em; }
+  .card .niche { color: var(--muted-foreground); font-size:.95rem; margin-bottom:.75em; }
+  .card.soon { border-style: dashed; }
+  .card.soon .img { background: #F8F8F8; color: var(--muted-foreground); }
+
+  .ds h3 { font-size:1.375rem; margin-top:40px; }
+  .swatches { display:grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap:12px; }
+  .swatch { border-radius:12px; padding:56px 14px 12px; font-size:.875rem; line-height:1.35; border:1px solid rgba(0,0,0,.08); }
+  .swatch b { display:block; font-size:1rem; }
+  .type-row { display:flex; gap:24px; align-items:baseline; border-bottom:1px solid var(--border); padding:12px 0; }
+  .type-row small { width:40px; flex:none; color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+
+<header class="awning">
+  <div class="container">
+    <nav class="nav" aria-label="Principal">
+      <a class="logo" href="#">Estúdio</a>
+      <ul><li><a href="#servicos">Serviços</a></li><li><a href="#como">Como funciona</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#contato">Contato</a></li></ul>
+    </nav>
+    <h1>Seu negócio merece uma vitrine na internet.</h1>
+    <p>Sites simples para pequenos negócios: o que você faz, seus horários, onde fica e um botão direto para o seu WhatsApp. Com preço de quem está começando junto com você.</p>
+    <div class="actions">
+      <a class="btn btn-action" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Conversar no WhatsApp</a>
+      <a class="btn btn-outline" href="#servicos">Ver serviços</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="servicos">
+  <div class="container">
+    <h2>O que dá para fazer pelo seu negócio</h2>
+    <ul class="services">
+      <li><h3>Página do seu negócio</h3><p>Quem você é, o que oferece, fotos, horários e mapa. Para ser encontrado no Google.</p></li>
+      <li><h3>Cardápio ou catálogo digital</h3><p>Seus produtos e preços num link fácil de mandar pelo WhatsApp e pelo Instagram.</p></li>
+      <li><h3>Agendamento simples</h3><p>Seu cliente escolhe o horário e você recebe a confirmação, sem troca de mensagens.</p></li>
+      <li><h3>Sistema sob medida</h3><p>Cadastro de clientes, controle de pedidos ou o que o seu dia a dia pedir.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band-light" id="como">
+  <div class="container">
+    <h2>Como funciona</h2>
+    <ol class="steps">
+      <li><h3>A gente conversa</h3><p>Pelo WhatsApp, você conta como funciona o seu negócio e o que precisa.</p></li>
+      <li><h3>Você vê antes</h3><p>Mostro um modelo da página para você aprovar ou pedir ajustes.</p></li>
+      <li><h3>Seu site no ar</h3><p>Publico com endereço próprio e te ensino a usar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="projetos">
+  <div class="container">
+    <h2>Projetos</h2>
+    <div class="projects">
+      <article class="card"><div class="img">imagem do projeto</div><div class="body"><h3>Este site</h3><p class="niche">Estúdio web</p><a class="btn btn-primary" href="#">Ver projeto</a></div></article>
+      <article class="card soon"><div class="img">em breve</div><div class="body"><h3>Próximo projeto</h3><p class="niche">Nicho a definir</p><p style="margin:0;color:var(--muted-foreground)">Em construção.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band band-dark" id="contato">
+  <div class="container">
+    <h2>Vamos colocar o seu negócio na internet?</h2>
+    <p>Me chama no WhatsApp e conta o que você precisa. A conversa não tem compromisso.</p>
+    <a class="btn btn-action" href="#">Conversar no WhatsApp</a>
+  </div>
+</section>
+
+<main class="band ds">
+  <div class="container">
+    <h2>Design system</h2>
+
+    <h3>Cores (só as que o site usa)</h3>
+    <div class="swatches" id="swatches"></div>
+
+    <h3>Tipografia</h3>
+    <p>Títulos em <b>Bricolage Grotesque</b>, com cara de letreiro de comércio. Texto em <b>Atkinson Hyperlegible</b>, feita para ser fácil de ler.</p>
+    <div class="type-row"><small>76</small><span style="font:800 4.75rem/1 var(--font-title);font-stretch:88%;letter-spacing:-.02em">Vitrine</span></div>
+    <div class="type-row"><small>44</small><span style="font:700 2.75rem/1.1 var(--font-title);letter-spacing:-.02em">Como funciona</span></div>
+    <div class="type-row"><small>28</small><span style="font:700 1.75rem/1.15 var(--font-title)">Cardápio ou catálogo digital</span></div>
+    <div class="type-row"><small>22</small><span style="font:700 1.375rem/1.2 var(--font-title)">A gente conversa</span></div>
+    <div class="type-row"><small>18</small><span>Texto corrido: seus produtos e preços num link fácil de mandar.</span></div>
+    <div class="type-row"><small>14</small><span style="font-size:.875rem;color:var(--muted-foreground)">Legenda e textos de apoio</span></div>
+
+    <h3>Botões</h3>
+    <div class="actions">
+      <a class="btn btn-action" href="#">Conversar no WhatsApp</a>
+      <a class="btn btn-primary" href="#">Ver projeto</a>
+      <a class="btn btn-outline" href="#" style="color:var(--primary)">Ver serviços</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  const cores = [
+    ['primary', 'Marca, faixa do topo, botões, links', 'azul-100'],
+    ['cta', 'Botões de contato, foco (ring)', 'laranja'],
+    ['foreground', 'Texto, faixa escura', 'azul-130'],
+    ['muted-foreground', 'Texto secundário', 'cinza-100'],
+    ['muted', 'Faixa clara', 'azul-10'],
+    ['secondary', 'Fundo de imagens, botão secundário', 'azul-20'],
+    ['border', 'Bordas', 'cinza-10'],
+    ['background', 'Fundo', 'branco'],
+    ['success', 'Mensagem de sucesso', 'sucesso'],
+    ['destructive', 'Mensagem de erro', 'erro'],
+  ];
+  const css = getComputedStyle(document.documentElement);
+  document.getElementById('swatches').innerHTML = cores.map(([token, uso, figma]) => {
+    const hex = css.getPropertyValue('--' + token).trim();
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    const claro = (r * 299 + g * 587 + b * 114) / 1000 > 150;
+    return `<div class="swatch" style="background:${hex};color:${claro ? '#09122D' : '#fff'}"><b>${uso}</b>${token} · ${figma}<br>${hex}</div>`;
+  }).join('');
+</script>
+</body>
+</html>

@@ -55,7 +55,7 @@ export function Header() {
             rel="noopener noreferrer"
             className="bg-primary text-primary-foreground hover:bg-primary-hover hidden rounded-full px-5 py-2.5 text-base leading-none font-bold no-underline transition-colors sm:inline-flex"
           >
-            Fale comigo
+            Fale conosco
           </a>
           <button
             type="button"

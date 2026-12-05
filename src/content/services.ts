@@ -37,11 +37,11 @@ export const steps: Service[] = [
   },
   {
     title: "Você vê antes",
-    description: "Mostro um modelo da página para você aprovar ou pedir ajustes.",
+    description: "Mostramos um modelo da página para você aprovar ou pedir ajustes.",
   },
   {
     title: "Seu site no ar",
-    description: "Publico com endereço próprio e te ensino a usar.",
+    description: "Publicamos com endereço próprio e ensinamos você a usar.",
   },
 ];
 
@@ -73,7 +73,7 @@ export const faq = [
   {
     question: "Preciso entender de tecnologia?",
     answer:
-      "Não. Você me conta como funciona o seu negócio e eu cuido do resto: domínio, hospedagem e publicação.",
+      "Não. Você conta como funciona o seu negócio e a gente cuida do resto: domínio, hospedagem e publicação.",
   },
   {
     question: "Quanto tempo leva para ficar pronto?",
@@ -83,10 +83,10 @@ export const faq = [
   {
     question: "Não tenho logo nem fotos boas. E agora?",
     answer:
-      "Dá para começar com o que você tem. Ajudo a escolher cores, organizar as fotos do celular e montar uma cara bonita para o negócio.",
+      "Dá para começar com o que você tem. Ajudamos a escolher cores, organizar as fotos do celular e montar uma cara bonita para o negócio.",
   },
   {
     question: "Consigo mudar preços e horários depois?",
-    answer: "Sim. Mudanças pequenas são rápidas: é só me mandar uma mensagem.",
+    answer: "Sim. Mudanças pequenas são rápidas: é só mandar uma mensagem.",
   },
 ];

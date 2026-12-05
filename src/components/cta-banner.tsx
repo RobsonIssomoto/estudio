@@ -19,7 +19,7 @@ export function CtaBanner() {
           Vamos colocar o seu negócio na internet?
         </h2>
         <p className="relative mt-5 max-w-[46ch] text-xl opacity-90">
-          Me chama no WhatsApp e conta o que você precisa. A conversa não tem compromisso.
+          Chama a gente no WhatsApp e conta o que você precisa. A conversa não tem compromisso.
         </p>
         <div className="relative mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <ButtonLink

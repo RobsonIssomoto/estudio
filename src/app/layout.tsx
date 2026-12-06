@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { site } from "@/config/site";
+import { businessJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -33,6 +34,8 @@ export const metadata: Metadata = {
     title: `${site.name} | Sites para o seu negócio`,
     description: site.description,
   },
+  // Imagem de prévia: src/app/opengraph-image.png (gerada a partir do topo do site).
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -45,6 +48,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(businessJsonLd()) }}
+        />
       </head>
       <body>
         <Header />

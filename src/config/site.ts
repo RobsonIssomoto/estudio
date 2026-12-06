@@ -7,6 +7,9 @@ export const site = {
   // Trocar pelo domínio próprio quando for comprado.
   url: "https://estudio-omega-one.vercel.app",
   city: "Atibaia (SP)",
+  // Mesma cidade em partes, para os dados estruturados do Google (JSON-LD).
+  locality: "Atibaia",
+  region: "SP",
   // Opcionais: aparecem no rodapé só quando preenchidos.
   address: "",
   cnpj: "",

@@ -1,6 +1,6 @@
 import { PageTransition } from "@/components/page-transition";
 import type { Metadata } from "next";
-import { CtaBanner } from "@/components/cta-banner";
+import { NextPage } from "@/components/next-page";
 import { ProjectCard } from "@/components/project-card";
 import { Eyebrow } from "@/components/section";
 import { projects } from "@/content/projects";
@@ -14,7 +14,7 @@ export default function ProjetosPage() {
   return (
     <PageTransition>
       <main>
-        <section className="mx-auto max-w-6xl px-6 pt-16 pb-20 md:pt-24">
+        <section className="mx-auto max-w-6xl px-6 pt-16 md:pt-24">
           <Eyebrow>Portfólio</Eyebrow>
           <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] leading-[1] font-extrabold">Projetos</h1>
           <p className="text-muted-foreground mt-5 max-w-[52ch] text-xl">
@@ -27,7 +27,7 @@ export default function ProjetosPage() {
             ))}
           </div>
         </section>
-        <CtaBanner />
+        <NextPage href="/sobre" label="Conheça o estúdio" />
       </main>
     </PageTransition>
   );

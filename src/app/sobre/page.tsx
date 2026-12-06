@@ -1,7 +1,7 @@
 import { PageTransition } from "@/components/page-transition";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CtaBanner } from "@/components/cta-banner";
+import { NextPage } from "@/components/next-page";
 import { Eyebrow } from "@/components/section";
 import { site } from "@/config/site";
 
@@ -125,10 +125,7 @@ export default function SobrePage() {
           </div>
         </section>
 
-        {/* O CtaBanner não tem respiro em cima; aqui ele vem logo depois da faixa de fundo. */}
-        <div className="pt-20 md:pt-28">
-          <CtaBanner />
-        </div>
+        <NextPage href="/projetos" label="Veja os projetos" />
       </main>
     </PageTransition>
   );

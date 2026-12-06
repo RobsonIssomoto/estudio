@@ -81,6 +81,11 @@ export const faq = [
       "Depende do que o seu negócio precisa. Uma página simples costuma ficar pronta em poucos dias depois que você aprova o modelo.",
   },
   {
+    question: "O que eu preciso ter para começar?",
+    answer:
+      "Logo (se tiver), algumas fotos, horários, endereço e a lista de serviços ou produtos. Não precisa estar tudo pronto: o que faltar, a gente ajuda a resolver junto.",
+  },
+  {
     question: "Não tenho logo nem fotos boas. E agora?",
     answer:
       "Dá para começar com o que você tem. Ajudamos a escolher cores, organizar as fotos do celular e montar uma cara bonita para o negócio.",

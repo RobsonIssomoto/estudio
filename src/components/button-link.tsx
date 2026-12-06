@@ -5,6 +5,8 @@ const variants = {
   primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
   secondary: "bg-secondary text-secondary-foreground hover:bg-muted",
   outline: "border-2 border-current hover:bg-white/10",
+  /** Branco neutro: sobre foto ou faixa colorida, nos dois temas. */
+  light: "bg-white text-cta-foreground hover:bg-white/90",
 } as const;
 
 type ButtonLinkProps = ComponentProps<"a"> & {

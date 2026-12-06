@@ -1,13 +1,16 @@
 import { site } from "@/config/site";
+import { whatsappLink } from "@/lib/whatsapp";
+import { ButtonLink } from "./button-link";
+import { WhatsAppIcon } from "./whatsapp-icon";
 
-/** Chamada final, repetida no fim de cada página. O WhatsApp fica no botão flutuante. */
+/** Chamada final, repetida no fim de cada página. */
 export function CtaBanner() {
   return (
     <section aria-labelledby="contato-titulo" id="contato" className="px-6 pb-20 md:pb-28">
       <div className="bg-primary text-primary-foreground relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] px-8 py-14 md:px-14 md:py-20">
         <div
           aria-hidden
-          className="bg-cta/40 pointer-events-none absolute -top-24 -right-24 size-72 rounded-full blur-3xl"
+          className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-white/15 blur-3xl"
         />
         <h2
           id="contato-titulo"
@@ -16,15 +19,22 @@ export function CtaBanner() {
           Vamos colocar o seu negócio na internet?
         </h2>
         <p className="relative mt-5 max-w-[46ch] text-xl opacity-90">
-          Chama a gente no WhatsApp, pelo botão verde no canto da tela, e conta o que você precisa.
-          A conversa não tem compromisso.
+          Conta para a gente o que você precisa. A conversa é pelo WhatsApp e não tem compromisso.
         </p>
-        <p className="relative mt-8 text-lg">
-          Prefere e-mail?{" "}
+        <div className="relative mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <ButtonLink
+            variant="light"
+            href={whatsappLink(site.whatsapp, site.whatsappMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsAppIcon className="text-whatsapp size-5" />
+            Conversar no WhatsApp
+          </ButtonLink>
           <a href={`mailto:${site.email}`} className="font-bold underline">
-            Mande uma mensagem
+            ou mande um e-mail
           </a>
-        </p>
+        </div>
       </div>
     </section>
   );

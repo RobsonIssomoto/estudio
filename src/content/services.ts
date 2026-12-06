@@ -59,7 +59,7 @@ export const benefits = [
 /** Destaques em números grandes. */
 export const highlights = [
   { value: "1 link", label: "para mandar no WhatsApp, no Instagram e no Google" },
-  { value: "100%", label: "pensado para a tela do celular" },
+  { value: "Zero", label: "configuração: domínio, hospedagem e publicação ficam com a gente" },
   { value: "3 passos", label: "da primeira conversa até o site no ar" },
 ];
 

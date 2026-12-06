@@ -20,7 +20,7 @@ export function ThemeToggle() {
         type="button"
         onClick={toggle}
         aria-label="Alternar tema claro e escuro"
-        className="border-border hover:bg-muted grid size-10 place-items-center rounded-full border transition-colors"
+        className="border-border hover:bg-muted grid size-11 place-items-center rounded-full border transition-colors"
       >
         <Icon name="moon" className="size-5 dark:hidden" />
         <Icon name="sun" className="hidden size-5 dark:block" />

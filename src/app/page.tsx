@@ -5,9 +5,12 @@ import { CtaBanner } from "@/components/cta-banner";
 import { Icon } from "@/components/icons";
 import { Marquee } from "@/components/marquee";
 import { Eyebrow, Section } from "@/components/section";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { site } from "@/config/site";
 import { benefits, comparison, faq, highlights, services, steps } from "@/content/services";
+import { whatsappLink } from "@/lib/whatsapp";
 
+const whatsapp = whatsappLink(site.whatsapp, site.whatsappMessage);
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function Home() {
@@ -38,7 +41,7 @@ export default function Home() {
           <div className="mx-auto w-full max-w-6xl px-6 py-20">
             <p className="text-hero-accent mb-5 flex items-center gap-2 text-sm font-bold tracking-widest uppercase">
               <span aria-hidden className="bg-cta size-1.5 rounded-full" />
-              Sites para o seu negócio
+              Sites, apps e sistemas
             </p>
             <h1
               id="titulo"
@@ -47,9 +50,14 @@ export default function Home() {
               Seu negócio merece uma <span className="text-hero-accent">vitrine</span> na internet.
             </h1>
             <p className="mt-6 max-w-[44ch] text-xl opacity-85">
-              {site.description} Com preço de quem está começando junto com você.
+              O que você faz, seus horários, onde fica e um botão direto para o seu WhatsApp. Com
+              preço de quem está começando junto com você.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
+              <ButtonLink variant="light" href={whatsapp} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="text-whatsapp size-5" />
+                Conversar no WhatsApp
+              </ButtonLink>
               <ButtonLink variant="outline" href="/projetos">
                 Ver projetos
               </ButtonLink>
@@ -151,7 +159,7 @@ export default function Home() {
                     <td key={i} className="px-2 py-5 text-center">
                       <Icon
                         name={yes ? "check" : "x"}
-                        className={`mx-auto size-6 ${yes ? "text-primary" : "text-muted-foreground/60"}`}
+                        className={`mx-auto size-6 ${yes ? "text-primary" : "text-muted-foreground"}`}
                       />
                       <span className="sr-only">{yes ? "Sim" : "Não"}</span>
                     </td>
@@ -213,9 +221,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <div className="pt-20 md:pt-28">
-          <CtaBanner />
-        </div>
+        <CtaBanner />
       </main>
     </PageTransition>
   );

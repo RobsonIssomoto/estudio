@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3000;
+// Porta configurável: PORT=3100 npm run e2e quando a 3000 estiver ocupada (next start também lê PORT).
+const PORT = Number(process.env.PORT ?? 3000);
 
 export default defineConfig({
   testDir: "./e2e",

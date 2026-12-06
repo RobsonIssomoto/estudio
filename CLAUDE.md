@@ -36,6 +36,7 @@ Docs de produto em `docs/` (visão, requisitos, casos de uso, design system). `d
 
 Conventional Commits em pt-BR, no imperativo, **sem** a linha `Co-Authored-By`:
 `feat:` funcionalidade · `fix:` correção · `docs:` documentação · `style:` formatação · `refactor:` refatoração · `test:` testes · `chore:` configuração/dependências · `ci:` pipeline. Ex.: `feat: adiciona seção de serviços`.
+Além do título, sempre um corpo com tópicos curtos e objetivos do que mudou (`- item`).
 
 ## Deploy
 

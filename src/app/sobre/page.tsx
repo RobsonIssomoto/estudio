@@ -1,5 +1,6 @@
 import { PageTransition } from "@/components/page-transition";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CtaBanner } from "@/components/cta-banner";
 import { Eyebrow } from "@/components/section";
 import { site } from "@/config/site";
@@ -65,6 +66,16 @@ export default function SobrePage() {
                 só o que faz diferença para ele.
               </p>
             </div>
+          </div>
+
+          <div className="relative mt-14 aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[21/9]">
+            <Image
+              src="/images/sobre-conversa.webp"
+              alt="Pessoas conversando em volta de um notebook numa mesa de trabalho"
+              fill
+              sizes="(min-width: 1152px) 1104px, 100vw"
+              className="object-cover"
+            />
           </div>
 
           <h2 className="mt-20 text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold">O que fazemos</h2>
